@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Koşu Oyunu</title>
+    <style>body { margin: 0; } canvas { display: block; }</style>
+</head>
+<body>
+    <div id="score" style="position:absolute; top:10px; left:10px; color:white; font-size:24px;">Skor: 0</div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // 1. Sahne Kurulumu
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // 2. Karakter (Küp)
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const player = new THREE.Mesh(geometry, material);
+        scene.add(player);
+        camera.position.z = 5;
+
+        // 3. Skor ve Oyun Mantığı
+        let score = 0;
+        let speed = 0.1;
+
+        // Klavye Kontrolleri (Basit Sağa/Sola hareket)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') player.position.x -= 0.5;
+            if (e.key === 'ArrowRight') player.position.x += 0.5;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Karakteri ileri taşı
+            player.position.z -= speed;
+            camera.position.z -= speed;
+            
+            // Skoru artır
+            score++;
+            document.getElementById('score').innerText = "Skor: " + Math.floor(score/10);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
